@@ -1,0 +1,21 @@
+/* ¡Paso, Pipo!: puerto con barcas que se deslizan */
+.board svg { width: 100%; height: 100%; display: block; touch-action: none; overflow: visible; user-select: none; -webkit-user-select: none }
+.quay { fill: color-mix(in srgb, #C9A27A 80%, var(--cell)); stroke: color-mix(in srgb, #6B4430 50%, transparent); stroke-width: .05 }
+.water { fill: color-mix(in srgb, var(--t1, #4DABF7) 55%, #1C7ED6) }
+.dot { fill: rgba(255, 255, 255, .35) }
+.arrow { fill: none; stroke: #fff; stroke-width: .09; stroke-linecap: round; stroke-linejoin: round }
+.rock { fill: #8F9AA5; stroke: #5C6670; stroke-width: .04 }
+.boat { cursor: grab; transition: transform .16s ease-out }
+.boat.drag { transition: none; cursor: grabbing }
+.boat.gone { transition: transform .45s ease-in, opacity .45s ease-in; opacity: 0 }
+.boat .hull { fill: var(--c); stroke: color-mix(in srgb, var(--c) 55%, #1B1F3B); stroke-width: .05 }
+.boat.sel .hull { stroke: #fff; stroke-width: .1 }
+.boat.hero .hull { stroke-width: .07 }
+.boat .cabin { fill: rgba(255, 255, 255, .85) }
+.boat .cargo { fill: rgba(139, 90, 43, .85) }
+.boat .face circle { fill: #1B1F3B }
+.boat .face path { fill: none; stroke: #1B1F3B; stroke-width: .05; stroke-linecap: round }
+.boat .anc circle { fill: #fff; stroke: #495057; stroke-width: .05 }
+.boat .anc path { fill: none; stroke: #1B1F3B; stroke-width: .05; stroke-linecap: round }
+.boat .anc text { font: 800 .32px 'Baloo 2', sans-serif; text-anchor: middle; fill: #495057 }
+@media (prefers-reduced-motion: reduce) { .boat, .boat.gone { transition: none } }
