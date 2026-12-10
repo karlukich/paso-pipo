@@ -51,7 +51,7 @@ function doMove(i, p, from = st.pos[i]) {
     const n0 = st.min, stars = Math.max(1, (st.moves <= n0 ? 3 : st.moves <= Math.ceil(n0 * 1.5) ? 2 : 1) - (usedUndo ? 1 : 0));
     // fin en el acto (el armazón ya espera antes de abrir la ventana y la salida sigue por CSS): así el reloj no gana la carrera
     S.end(true, { stars, sub: `Lo has hecho en ${st.moves} ${st.moves === 1 ? 'movimiento' : 'movimientos'} (el mínimo era ${n0}).` });
-  } else if (st.maxMoves && st.moves >= st.maxMoves) S.end(false, { why: 'moves', title: '¡Sin movimientos!', sub: 'Se han acabado los movimientos. Piensa el camino antes de mover.' });
+  } else if (st.maxMoves && st.moves >= st.maxMoves) S.end(false, { why: 'moves', title: '¡Sin movimientos!', sub: 'Se han acabado los movimientos. Reintenta pensando el camino antes de mover, y usa Deshacer si te equivocas.' });
   return true;
 }
 function down(e) {
@@ -86,8 +86,8 @@ function undo() {
 
 return {
   key: 'atasco', title: '¡Paso, Pipo!', logo: '¡Paso,<br>Pipo!', tagline: 'Abre camino entre las barcas y lleva a Pipo a casa',
-  worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Arrastra las barcas a lo largo para abrir paso. Pipo, el amarillo, sale por la flecha.',
-  modeInfo: { facil: '5 deshacer', medio: '3 deshacer', dificil: '1 deshacer' },
+  worldLen: WORLD_LEN, dailyLevel: 140, firstTip: 'Arrastra las barcas hacia delante o hacia atrás para abrir paso. Saca a Pipo, el amarillo con cara, por la flecha.',
+  modeInfo: { facil: 'hasta 5 deshacer', medio: 'hasta 3 deshacer', dificil: '1 deshacer o ninguno' },
   actionLabel: 'Deshacer', actionIcon: '<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   stats: [{ key: 'slides', label: 'barcas movidas' }, { key: 'home', label: 'barquitos a puerto' }],
   medals: [
@@ -113,7 +113,8 @@ return {
     svgEl.addEventListener('pointerdown', down); svgEl.addEventListener('pointermove', move);
     svgEl.addEventListener('pointerup', up); svgEl.addEventListener('pointercancel', () => { if (drag) { setT(drag.i, drag.p0); drag = null } });
     colors = S.skin().colors; draw(); hud();
-    return { seconds: st.seconds };
+    // el armazón dice «Más grande de lo normal» en el último nivel, pero aquí el tablero es igual: lo que cambia es la dificultad
+    return { seconds: st.seconds, tip: st.spec.boss && !ctx.daily && st.spec.world < 10 ? '¡Nivel final del mundo! Más difícil de lo normal.' : undefined };
   },
   action: undo, dbg: () => st,
   skin(k) { colors = k.colors; if (st && svgEl) draw() },

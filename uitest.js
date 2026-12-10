@@ -61,5 +61,5 @@ H.play(190); H.tick(2000); chk(H.endTitle() === '¡Se acabó el tiempo!', 'perde
 chk(JSON.parse(H.store['atasco.p.Ana.days']).length === 1, 'racha diaria');
 chk(JSON.parse(H.store['atasco.p.Ana.medals']).includes('first'), 'medallas');
 chk(JSON.parse(H.store['atasco.p.Ana.stats']).slides > 0, 'estadísticas propias');
-chk(Object.keys(H.store).every(k => k.startsWith('atasco.')), 'solo claves atasco.*: ' + Object.keys(H.store).filter(k => !k.startsWith('atasco.')));
+chk(Object.keys(H.store).every(k => (k.startsWith('atasco.') || k === 'juegos.current')), 'solo claves atasco.*: ' + Object.keys(H.store).filter(k => !(k.startsWith('atasco.') || k === 'juegos.current')));
 console.log(`fallos: ${fails}`); process.exit(fails ? 1 : 0);

@@ -128,7 +128,9 @@ function generate(p, seed) {
   let best = null, used = 0, boats = p.boats;
   for (let tries = 0, budget = p.n > 6 ? BUDGET * .5 : BUDGET; tries < 3000 && (used < budget || !best || (best.min * 2 < p.target && used < budget * 2)); tries++) {
     if (!best && tries && tries % 30 === 0 && boats > 2) boats--;
-    const r = rng(seed * 31 + tries * 7919), st = place({ ...p, boats }, r); if (!st || !laneOk(st)) continue;
+    // con seed = nivel·7919, el intento t+31 del nivel l era el intento t del nivel l+1 (niveles seguidos idénticos):
+    // a partir del intento 31 se usa otra semilla mezclada; los primeros 31 intentos no cambian (niveles ya jugados iguales)
+    const r = rng(tries < 31 ? seed * 31 + tries * 7919 : Math.imul(seed ^ 0x5BD1E995, 0x9E3779B1) + tries), st = place({ ...p, boats }, r); if (!st || !laneOk(st)) continue;
     const got = pickState(st, p.target, r, CAP); used += got.used; if (!got.pos) continue;
     st.pos = got.pos;
     if (!best || got.min > best.min) best = { st, min: got.min, r };
